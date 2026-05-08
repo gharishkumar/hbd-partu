@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDL Web IDE Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/editor/editor.main.min.css">
+    <style>
+        body, html { height: 100%; overflow: hidden; }
+        #editor-container { height: calc(100vh - 100px); }
+        #console-container { height: 200px; border-top: 2px solid #333; }
+        .pane { background-color: #1e1e1e; color: #d4d4d4; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-gray-800 p-3 border-b border-gray-700 flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+            <span class="text-xl font-bold text-blue-400">HDL Web IDE</span>
+            <span class="text-sm text-gray-400">Project: 4-bit Counter</span>
+        </div>
+        <div class="flex space-x-2">
+            <button id="run-btn" class="bg-green-600 hover:bg-green-700 px-4 py-1 rounded text-sm font-semibold transition">▶ Run Simulation</button>
+            <button class="bg-gray-700 hover:bg-gray-600 px-4 py-1 rounded text-sm transition">Save</button>
+        </div>
+    </nav>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gray-800 border-r border-gray-700 flex flex-col">
+            <div class="p-4 uppercase text-xs font-bold text-gray-500 tracking-widest">Files</div>
+            <div class="flex-1 overflow-y-auto">
+                <ul class="text-sm">
+                    <li class="px-4 py-2 bg-gray-700 border-l-2 border-blue-500 flex items-center">
+                        <span class="mr-2">📄</span> counter.v
+                    </li>
+                    <li class="px-4 py-2 hover:bg-gray-700 cursor-pointer flex items-center text-gray-400">
+                        <span class="mr-2">📄</span> counter_tb.v
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col">
+            <!-- Editor -->
+            <div id="editor-container" class="pane w-full"></div>
+
+            <!-- Console / Waveforms -->
+            <div id="console-container" class="bg-black text-green-500 font-mono p-4 overflow-y-auto">
+                <div class="flex justify-between items-center mb-2 border-b border-gray-800 pb-1">
+                    <span class="text-xs font-bold uppercase text-gray-500">Output Console</span>
+                    <button id="clear-console" class="text-xs text-gray-500 hover:text-white">Clear</button>
+                </div>
+                <div id="console-output">
+                    Welcome to HDL Web IDE Demo. Click 'Run Simulation' to see it in action.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Monaco Editor Scripts -->
+    <script>var require = { paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs' } };</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/editor/editor.main.nls.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/editor/editor.main.min.js"></script>
+
+    <script src="simulator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
